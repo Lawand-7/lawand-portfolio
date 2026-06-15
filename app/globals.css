@@ -1,0 +1,61 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem; /* مساحة للـ navbar الثابت عند التمرير للأقسام */
+  }
+
+  body {
+    @apply bg-background text-text antialiased;
+  }
+
+  /* تمرير ناعم للكاروسيل مع إخفاء شريط التمرير */
+  ::-webkit-scrollbar {
+    height: 8px;
+    width: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-border rounded-full;
+  }
+}
+
+@layer components {
+  .container-section {
+    @apply mx-auto w-full max-w-6xl px-5 sm:px-6 lg:px-8;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-6 py-3 text-sm font-bold transition-all duration-200 sm:text-base;
+  }
+
+  .btn-primary {
+    @apply btn bg-primary text-white hover:bg-primary-hover hover:shadow-glow;
+  }
+
+  .btn-outline {
+    @apply btn border border-border bg-transparent text-text hover:border-primary hover:text-primary;
+  }
+
+  .section-title {
+    @apply text-3xl font-extrabold text-text sm:text-4xl;
+  }
+
+  .section-subtitle {
+    @apply mt-3 text-base text-text-muted sm:text-lg;
+  }
+
+  /* إخفاء شريط التمرير الأفقي للكاروسيلات */
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}
